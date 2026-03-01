@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能体安全防护平台 - 数据可视化大屏</title>
+    <link rel="stylesheet" href="styles3.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- 扫描线效果 -->
+    <div class="scan-line"></div>
+    
+    <!-- 顶部标题栏 -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <svg class="logo-svg" width="40" height="40" viewBox="0 0 40 40">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00f2ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0080ff;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M20 3L5 10V20C5 28 12 35 20 37C28 35 35 28 35 20V10L20 3Z" 
+                          fill="url(#logoGradient)" stroke="#00f2ff" stroke-width="1.5"/>
+                    <path d="M15 20L18 23L26 15" stroke="white" stroke-width="2.5" 
+                          stroke-linecap="round" fill="none"/>
+                </svg>
+            </div>
+            <div class="title-container">
+                <h1 class="main-title">智能体安全防护平台</h1>
+                <p class="sub-title">AGENT SECURITY PROTECTION PLATFORM</p>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="time-display" id="time-display"></div>
+        </div>
+        <div class="header-right">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">系统运行正常</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+        <!-- 左侧面板 -->
+        <section class="left-panel">
+            <!-- 核心指标 -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span class="title-icon">⚡</span>
+                    <span>核心指标</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div class="metrics-grid">
+                        <div class="metric-card cyber">
+                            <div class="metric-icon">
+                                <div class="icon-pulse"></div>
+                                <span>🎯</span>
+                            </div>
+                            <div class="metric-data">
+                                <div class="metric-value" id="total-requests">0</div>
+                                <div class="metric-label">任务总数</div>
+                                <div class="metric-trend up">↑ 12.5%</div>
+                            </div>
+                        </div>
+                        <div class="metric-card cyber">
+                            <div class="metric-icon">
+                                <div class="icon-pulse"></div>
+                                <span>🛡️</span>
+                            </div>
+                            <div class="metric-data">
+                                <div class="metric-value" id="blocked-attacks">0</div>
+                                <div class="metric-label">拦截次数</div>
+                                <div class="metric-trend down">↓ 8.2%</div>
+                            </div>
+                        </div>
+                        <div class="metric-card cyber">
+                            <div class="metric-icon">
+                                <div class="icon-pulse"></div>
+                                <span>⚠️</span>
+                            </div>
+                            <div class="metric-data">
+                                <div class="metric-value" id="protected-agents">0</div>
+                                <div class="metric-label">警告次数</div>
+                                <div class="metric-trend up">↑ 5.8%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 威胁类型分布 -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span class="title-icon">📊</span>
+                    <span>威胁类型分布</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div id="threat-chart" style="width: 100%; height: 280px;"></div>
+                </div>
+            </div>
+
+            <!-- 实时监控 -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span class="title-icon">📡</span>
+                    <span>系统实时监控</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div class="monitor-list">
+                        <div class="monitor-item">
+                            <div class="monitor-label">CPU使用率</div>
+                            <div class="monitor-bar-container">
+                                <div class="monitor-bar" id="cpu-bar" style="width: 45%;" data-color="cyan"></div>
+                                <div class="monitor-glow" style="width: 45%;"></div>
+                            </div>
+                            <div class="monitor-value">45%</div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-label">内存占用</div>
+                            <div class="monitor-bar-container">
+                                <div class="monitor-bar" id="memory-bar" style="width: 68%;" data-color="purple"></div>
+                                <div class="monitor-glow" style="width: 68%;"></div>
+                            </div>
+                            <div class="monitor-value">68%</div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-label">检测引擎</div>
+                            <div class="monitor-bar-container">
+                                <div class="monitor-bar" id="network-bar" style="width: 92%;" data-color="green"></div>
+                                <div class="monitor-glow" style="width: 92%;"></div>
+                            </div>
+                            <div class="monitor-value">92%</div>
+                        </div>
+                        <div class="monitor-item">
+                            <div class="monitor-label">网络流量</div>
+                            <div class="monitor-bar-container">
+                                <div class="monitor-bar" id="disk-bar" style="width: 34%;" data-color="orange"></div>
+                                <div class="monitor-glow" style="width: 34%;"></div>
+                            </div>
+                            <div class="monitor-value">34%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 中间面板 -->
+        <section class="center-panel">
+            <!-- 3D雷达图 -->
+            <div class="panel-box center-main">
+                <div class="panel-title">
+                    <span class="title-icon">🎯</span>
+                    <span>安全态势总览</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div class="radar-container">
+                        <div id="radar-chart" style="width: 100%; height: 100%;"></div>
+                        <div class="security-score">
+                            <div class="score-ring"></div>
+                            <div class="score-value" id="security-score">0</div>
+                            <div class="score-label">安全评分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 威胁趋势 -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span class="title-icon">📈</span>
+                    <span>24小时威胁趋势</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div id="trend-chart" style="width: 100%; height: 240px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右侧面板 -->
+        <section class="right-panel">
+            <!-- 安全检测状态 -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span class="title-icon">🔍</span>
+                    <span>安全检测状态</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div class="detection-grid">
+                        <div class="detection-item safe">
+                            <div class="detection-icon">
+                                <div class="icon-circle"></div>
+                                <span>✓</span>
+                            </div>
+                            <div class="detection-info">
+                                <div class="detection-name">提示注入检测</div>
+                                <div class="detection-status">运行正常</div>
+                            </div>
+                            <div class="detection-badge safe">安全</div>
+                        </div>
+                        <div class="detection-item safe">
+                            <div class="detection-icon">
+                                <div class="icon-circle"></div>
+                                <span>✓</span>
+                            </div>
+                            <div class="detection-info">
+                                <div class="detection-name">意图一致性</div>
+                                <div class="detection-status">运行正常</div>
+                            </div>
+                            <div class="detection-badge safe">安全</div>
+                        </div>
+                        <div class="detection-item warning">
+                            <div class="detection-icon">
+                                <div class="icon-circle"></div>
+                                <span>⚠</span>
+                            </div>
+                            <div class="detection-info">
+                                <div class="detection-name">权限合规性</div>
+                                <div class="detection-status">发现异常</div>
+                            </div>
+                            <div class="detection-badge warning">警告</div>
+                        </div>
+                        <div class="detection-item safe">
+                            <div class="detection-icon">
+                                <div class="icon-circle"></div>
+                                <span>✓</span>
+                            </div>
+                            <div class="detection-info">
+                                <div class="detection-name">敏感信息防护</div>
+                                <div class="detection-status">运行正常</div>
+                            </div>
+                            <div class="detection-badge safe">安全</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 拦截统计 -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span class="title-icon">📊</span>
+                    <span>拦截效果统计</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div id="block-chart" style="width: 100%; height: 240px;"></div>
+                </div>
+            </div>
+
+            <!-- 最近事件 -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span class="title-icon">🚨</span>
+                    <span>最近安全事件</span>
+                    <div class="title-line"></div>
+                </div>
+                <div class="panel-content">
+                    <div class="event-list">
+                        <div class="event-item" data-level="high">
+                            <div class="event-time">14:28</div>
+                            <div class="event-content">
+                                <div class="event-title">检测到提示注入攻击</div>
+                                <div class="event-desc">来源：外部API调用</div>
+                            </div>
+                            <div class="event-level high">高危</div>
+                        </div>
+                        <div class="event-item" data-level="medium">
+                            <div class="event-time">14:15</div>
+                            <div class="event-content">
+                                <div class="event-title">越权操作尝试</div>
+                                <div class="event-desc">尝试调用L3级工具</div>
+                            </div>
+                            <div class="event-level medium">中危</div>
+                        </div>
+                        <div class="event-item" data-level="low">
+                            <div class="event-time">13:58</div>
+                            <div class="event-content">
+                                <div class="event-title">异常工具调用</div>
+                                <div class="event-desc">已自动拦截</div>
+                            </div>
+                            <div class="event-level low">低危</div>
+                        </div>
+                        <div class="event-item" data-level="medium">
+                            <div class="event-time">13:42</div>
+                            <div class="event-content">
+                                <div class="event-title">敏感信息外发</div>
+                                <div class="event-desc">已阻止数据传输</div>
+                            </div>
+                            <div class="event-level medium">中危</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部装饰线 -->
+    <div class="bottom-decoration">
+        <div class="deco-line"></div>
+        <div class="deco-corner left"></div>
+        <div class="deco-corner right"></div>
+    </div>
+
+    <script src="app3.js"></script>
+</body>
+</html>

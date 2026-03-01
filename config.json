@@ -1,0 +1,129 @@
+{
+  "system": {
+    "name": "智能体安全防护平台",
+    "version": "3.0.0",
+    "environment": "development",
+    "debugMode": true
+  },
+  "server": {
+    "port": 8080,
+    "host": "localhost",
+    "protocol": "http"
+  },
+  "api": {
+    "baseUrl": "https://api.agent-security.com/v1",
+    "timeout": 30000,
+    "retryTimes": 3,
+    "endpoints": {
+      "auth": "/auth/login",
+      "dashboard": "/dashboard/metrics",
+      "threats": "/threats/list",
+      "events": "/monitor/events",
+      "reports": "/reports/list"
+    }
+  },
+  "features": {
+    "authentication": {
+      "enabled": true,
+      "demoMode": true,
+      "demoCredentials": {
+        "username": "admin",
+        "password": "123456"
+      }
+    },
+    "realTimeMonitoring": {
+      "enabled": true,
+      "updateInterval": {
+        "clock": 1000,
+        "events": 3000,
+        "resources": 5000,
+        "metrics": 15000
+      }
+    },
+    "dataVisualization": {
+      "chartLibrary": "echarts",
+      "chartVersion": "5.4.3",
+      "particleAnimation": {
+        "enabled": true,
+        "particleCount": 60,
+        "connectionDistance": 150
+      }
+    },
+    "notifications": {
+      "enabled": true,
+      "maxNotifications": 100,
+      "autoMarkRead": false
+    }
+  },
+  "theme": {
+    "name": "glassmorphism-dark",
+    "colors": {
+      "primary": "#00d9ff",
+      "secondary": "#4d9aff",
+      "success": "#48ffa8",
+      "warning": "#ffb74d",
+      "danger": "#ff6b9d",
+      "info": "#6bffb8",
+      "background": {
+        "gradient": ["#0a0e27", "#1a1f3a", "#0f1419"],
+        "glass": "rgba(255, 255, 255, 0.03)"
+      }
+    },
+    "animations": {
+      "enabled": true,
+      "duration": 300,
+      "easing": "ease"
+    }
+  },
+  "security": {
+    "policies": {
+      "autoBlock": true,
+      "aiDetection": true,
+      "logAllEvents": true,
+      "emailAlerts": false
+    },
+    "tokenExpiry": 7200,
+    "sessionTimeout": 3600
+  },
+  "data": {
+    "mockData": {
+      "enabled": true,
+      "randomize": true,
+      "ranges": {
+        "requests": { "min": 5000, "max": 6000 },
+        "blocks": { "min": 150, "max": 200 },
+        "agents": { "min": 80, "max": 100 },
+        "securityScore": { "min": 93, "max": 98 }
+      }
+    },
+    "cache": {
+      "enabled": true,
+      "ttl": 300
+    }
+  },
+  "logging": {
+    "level": "info",
+    "console": true,
+    "file": false,
+    "remote": false
+  },
+  "performance": {
+    "lazyLoading": true,
+    "imageOptimization": true,
+    "caching": {
+      "staticAssets": true,
+      "maxAge": 86400
+    }
+  },
+  "localization": {
+    "defaultLanguage": "zh-CN",
+    "supportedLanguages": ["zh-CN", "en-US"],
+    "fallbackLanguage": "zh-CN"
+  },
+  "meta": {
+    "createdAt": "2024-03-01T00:00:00Z",
+    "updatedAt": "2024-03-01T00:00:00Z",
+    "author": "Agent Security Team",
+    "license": "MIT"
+  }
+}

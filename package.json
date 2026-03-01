@@ -1,0 +1,64 @@
+{
+  "name": "agent-security-platform",
+  "version": "3.0.0",
+  "description": "智能体安全防护平台 - AI Agent Security Protection Platform",
+  "main": "dashboard.js",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "dev": "live-server --port=8080",
+    "build": "echo 'Building project...' && npm run minify",
+    "minify": "echo 'Minifying CSS and JS files...'",
+    "lint": "eslint *.js",
+    "format": "prettier --write '**/*.{js,css,html,md}'",
+    "test": "echo 'Running tests...'",
+    "deploy": "echo 'Deploying to production...'"
+  },
+  "keywords": [
+    "security",
+    "ai",
+    "agent",
+    "dashboard",
+    "visualization",
+    "cybersecurity",
+    "threat-detection",
+    "monitoring"
+  ],
+  "author": {
+    "name": "Agent Security Team",
+    "email": "dev@agent-security.com",
+    "url": "https://agent-security.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agent-security/platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agent-security/platform/issues",
+    "email": "bug@agent-security.com"
+  },
+  "homepage": "https://agent-security.com",
+  "dependencies": {
+    "echarts": "^5.4.3"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.0",
+    "live-server": "^1.2.2",
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "Chrome >= 90",
+    "Firefox >= 88",
+    "Edge >= 90",
+    "Safari >= 14"
+  ],
+  "config": {
+    "port": 8080,
+    "apiUrl": "https://api.agent-security.com/v1"
+  }
+}

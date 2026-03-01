@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 智能体安全防护平台</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- 扫描线效果 -->
+    <div class="scan-line"></div>
+    
+    <!-- 登录容器 -->
+    <div class="login-container">
+        <div class="login-box">
+            <!-- Logo和标题 -->
+            <div class="login-header">
+                <div class="logo-container">
+                    <svg class="logo-svg" width="60" height="60" viewBox="0 0 40 40">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#4d9aff;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M20 3L5 10V20C5 28 12 35 20 37C28 35 35 28 35 20V10L20 3Z" 
+                              fill="url(#logoGradient)" stroke="#00d9ff" stroke-width="1.5"/>
+                        <path d="M15 20L18 23L26 15" stroke="white" stroke-width="2.5" 
+                              stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <h1 class="login-title">智能体安全防护平台</h1>
+                <p class="login-subtitle">AGENT SECURITY PROTECTION PLATFORM</p>
+            </div>
+            
+            <!-- 登录表单 -->
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">
+                        <span class="label-icon">👤</span>
+                        <span>用户名</span>
+                    </label>
+                    <input type="text" id="username" placeholder="请输入用户名" value="admin" autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <span class="label-icon">🔐</span>
+                        <span>密码</span>
+                    </label>
+                    <input type="password" id="password" placeholder="请输入密码" value="123456" autocomplete="current-password">
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        <span>记住我</span>
+                    </label>
+                    <a href="#" class="forgot-password">忘记密码？</a>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    <span class="button-text">登录系统</span>
+                    <span class="button-icon">→</span>
+                </button>
+            </form>
+            
+            <!-- 底部信息 -->
+            <div class="login-footer">
+                <p class="tip-text">💡 演示账号：admin / 123456</p>
+                <p class="version-text">版本 v3.0.1 | 基于AI的新一代安全防护系统</p>
+            </div>
+        </div>
+        
+        <!-- 系统特性展示 -->
+        <div class="features-panel">
+            <div class="feature-item">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-content">
+                    <h3>AI智能体防护</h3>
+                    <p>专为GPT/Claude等AI Agent设计</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-content">
+                    <h3>Prompt注入防御</h3>
+                    <p>拦截越狱/提示词泄露等AI专属威胁</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-content">
+                    <h3>智能体监控</h3>
+                    <p>实时监控AI对话和行为</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="login.js"></script>
+</body>
+</html>
